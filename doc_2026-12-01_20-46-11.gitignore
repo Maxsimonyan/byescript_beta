@@ -1,0 +1,4 @@
+node_modules/
+.temp_bs_*
+.temp_byescript_*
+user.txt

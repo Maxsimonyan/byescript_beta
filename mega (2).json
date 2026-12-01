@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "coding-mega-config",
+  "displayName": "Coding Mega Project",
+  "description": "Comprehensive configuration for the Coding browser project.",
+  "version": "1.0.0",
+  "createdAt": "2026-11-19T12:27:20Z",
+  "metadata": {
+    "author": "",
+    "license": "UNLICENSED",
+    "repository": "",
+    "homepage": "",
+    "tags": [
+      "browser",
+      "html",
+      "javascript",
+      "static-web"
+    ]
+  },
+  "project": {
+    "id": "coding",
+    "name": "Coding",
+    "type": "static-web",
+    "root": ".",
+    "language": "javascript",
+    "platform": "browser",
+    "status": "development",
+    "entryPoints": [
+      "code.html",
+      "new.html"
+    ],
+    "source": {
+      "html": [
+        "code.html",
+        "new.html"
+      ],
+      "javascript": [
+        "code.js",
+        "new.js"
+      ],
+      "styles": [
+        "code.css"
+      ],
+      "assets": [],
+      "tests": [],
+      "documentation": [
+        "hello.txt"
+      ]
+    },
+    "ignoredPaths": [
+      "node_modules",
+      ".git",
+      ".qodo/logs",
+      ".qodo/backups",
+      "dist",
+      "build"
+    ]
+  },
+  "app": {
+    "title": "Coding",
+    "language": "en",
+    "defaultTheme": "light",
+    "availableThemes": [
+      "light",
+      "dark",
+      "system"
+    ],
+    "features": {
+      "fileReader": true,
+      "fileReset": true,
+      "notifications": false,
+      "experimental": false
+    },
+    "browserSupport": {
+      "minimumChrome": 90,
+      "minimumFirefox": 90,
+      "minimumSafari": 14,
+      "minimumEdge": 90,
+      "mobile": true
+    }
+  },
+  "development": {
+    "server": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 5500,
+      "openBrowser": true,
+      "hotReload": true
+    },
+    "scripts": {
+      "start": "Serve the workspace with a local static HTTP server.",
+      "build": "No build step configured.",
+      "test": "Run browser smoke tests manually.",
+      "lint": "No linter configured."
+    },
+    "dependencies": {
+      "required": [],
+      "optional": [],
+      "dev": []
+    },
+    "environment": {
+      "variables": {},
+      "requiredVariables": []
+    }
+  },
+  "editor": {
+    "tabSize": 2,
+    "insertSpaces": true,
+    "endOfLine": "crlf",
+    "encoding": "utf-8",
+    "trimTrailingWhitespace": true,
+    "insertFinalNewline": true,
+    "fontSize": 14,
+    "showLineNumbers": true,
+    "wordWrap": "on",
+    "formatOnSave": true,
+    "formatters": {
+      "javascript": "none",
+      "html": "none",
+      "css": "none",
+      "json": "none"
+    }
+  },
+  "quality": {
+    "validateBeforeCompletion": true,
+    "validateJson": true,
+    "runAvailableTests": true,
+    "runBrowserSmokeTests": true,
+    "checkBrokenLinks": true,
+    "preferSmallFocusedChanges": true,
+    "preserveExistingBehavior": true,
+    "doNotAddUnrelatedChanges": true,
+    "minimumCoverage": null
+  },
+  "testing": {
+    "framework": "none",
+    "browser": "chromium",
+    "baseUrl": "http://127.0.0.1:5500",
+    "routes": [
+      "/code.html",
+      "/new.html"
+    ],
+    "smokeChecks": [
+      {
+        "name": "Load code page",
+        "route": "/code.html",
+        "expectedStatus": 200
+      },
+      {
+        "name": "Load demo page",
+        "route": "/new.html",
+        "expectedStatus": 200
+      },
+      {
+        "name": "File reader controls are visible",
+        "route": "/code.html",
+        "selectors": [
+          "input[type=\"file\"]",
+          "button",
+          "#fileContent"
+        ]
+      }
+    ]
+  },
+  "security": {
+    "neverLogSecrets": true,
+    "neverCommitSecrets": true,
+    "denySecretFilesInCommits": true,
+    "validateExternalUrls": true,
+    "allowUnsignedExternalScripts": false,
+    "contentSecurityPolicy": {
+      "enabled": false,
+      "directives": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self'",
+        "img-src": "'self' data:",
+        "connect-src": "'self'"
+      }
+    },
+    "cors": {
+      "enabled": false,
+      "allowedOrigins": []
+    }
+  },
+  "accessibility": {
+    "enabled": true,
+    "languageAttribute": true,
+    "viewportMeta": true,
+    "keyboardNavigation": true,
+    "focusVisible": true,
+    "minimumContrastRatio": "AA",
+    "labelsForFormControls": true,
+    "meaningfulHeadingStructure": true
+  },
+  "performance": {
+    "enabled": true,
+    "maxFirstLoadBytes": 500000,
+    "deferNonCriticalScripts": true,
+    "compressTextAssets": false,
+    "cacheStaticAssets": false,
+    "lazyLoadImages": true
+  },
+  "logging": {
+    "enabled": true,
+    "level": "info",
+    "console": true,
+    "file": false,
+    "directory": ".qodo/logs",
+    "retentionDays": 30,
+    "includeTimestamps": true
+  },
+  "backup": {
+    "enabled": true,
+    "directory": ".qodo/backups",
+    "automatic": false,
+    "frequency": "daily",
+    "retainCount": 7
+  },
+  "agent": {
+    "name": "coding-assistant",
+    "behavior": {
+      "autoUpdate": false,
+      "confirmBeforeFileChanges": true,
+      "preserveExistingCode": true,
+      "useProjectStyle": true,
+      "language": "en",
+      "responseMode": "concise"
+    },
+    "permissions": {
+      "readWorkspace": true,
+      "editWorkspace": true,
+      "runTerminalCommands": true,
+      "allowNetwork": true,
+      "allowPackageInstallation": false
+    },
+    "integrations": {
+      "enabled": [],
+      "thirdPartyServices": [],
+      "allowedDomains": []
+    }
+  },
+  "integrations": {
+    "github": {
+      "enabled": false,
+      "repository": ""
+    },
+    "azure": {
+      "enabled": false,
+      "subscriptionId": "",
+      "resourceGroup": ""
+    },
+    "analytics": {
+      "enabled": false,
+      "provider": null
+    },
+    "custom": []
+  },
+  "deployment": {
+    "enabled": false,
+    "provider": "static-host",
+    "target": "local",
+    "buildDirectory": "dist",
+    "customDomain": "",
+    "environment": "development",
+    "environments": [
+      "development",
+      "staging",
+      "production"
+    ],
+    "requiresApproval": true
+  },
+  "ci": {
+    "enabled": false,
+    "provider": "none",
+    "pullRequestChecks": [],
+    "pushChecks": [],
+    "artifacts": []
+  },
+  "automation": {
+    "formatOnSave": true,
+    "validateOnSave": true,
+    "openPreviewAfterStart": true,
+    "cleanupGeneratedFiles": true
+  },
+  "paths": {
+    "source": [
+      "code.js",
+      "new.js"
+    ],
+    "markup": [
+      "code.html",
+      "new.html"
+    ],
+    "styles": [
+      "code.css"
+    ],
+    "logs": ".qodo/logs",
+    "backups": ".qodo/backups",
+    "config": ".qodo/agents/setconfig.json",
+    "megaConfig": "mega.json"
+  },
+  "experimental": {
+    "enabled": false,
+    "features": {}
+  },
+  "deprecated": {
+    "enabled": false,
+    "settings": {}
+  }
+}

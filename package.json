@@ -1,0 +1,25 @@
+{
+  "name": "byescript-lang",
+  "version": "1.0.0",
+  "description": "ByeScript — A clean, expressive programming language built on JavaScript by Max Simonyan.",
+  "type": "module",
+  "main": "coder.js",
+  "bin": {
+    "byescript": "./coder.js"
+  },
+  "keywords": [
+    "byescript",
+    "programming-language",
+    "compiler",
+    "transpiler",
+    "javascript"
+  ],
+  "author": "Max Simonyan",
+  "license": "MIT",
+  "dependencies": {
+    "coffeescript": "^2.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+john = 
+  name: "John Doe"
+  nickname: "Johnny123"
+  email: "johndoe@example.com"
+  password: "securepassword123"
+  key: "abc123xyz"
+
+print("User Information: ");
+print("Name: " + john.name);
+print("Nickname: " + john.nickname);
+print("Email: " + john.email);
+print("Password: " + john.password);
+print("Key: " + john.key);
